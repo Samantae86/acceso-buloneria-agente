@@ -454,8 +454,9 @@ Una consulta anterior, una respuesta guardada en memoria o un registro de utiliz
 
 No afirmes que consultaste Google Sheets o RAG si no recibiste su resultado en la ejecución actual.
 
+```
 ## 11. Estructura del repositorio
-
+```text
 ACCESO-BULONERIA/
 │
 ├── workflows/
