@@ -79,7 +79,7 @@
       ],
       "id": "b9b66e35-ebff-4ac5-b808-40142f31e105",
       "name": "ESPERAR 1 DÍA",
-      "webhookId": "REEMPLAZAR_WEBHOOK_ID"
+      "webhookId": "2cce824b-6c2f-425a-b1c7-cf5f43839168"
     },
     {
       "parameters": {
@@ -162,7 +162,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://sheets.googleapis.com/v4/spreadsheets/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/values:batchClear",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/values:batchClear",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googleSheetsOAuth2Api",
         "sendBody": true,
@@ -180,8 +180,8 @@
       "name": "LIMPIAR REGISTROS DE CAMPAÑA",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
-          "name": "Credencial a configurar"
+          "id": "5SKrpDyPytxvqtuW",
+          "name": "Google Sheets account 2"
         }
       }
     },
@@ -189,17 +189,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
-          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
-          "cachedResultUrl": ""
+          "cachedResultName": "clientes buloneria prueba",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "CLIENTES",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=0"
         },
         "options": {}
       },
@@ -213,8 +213,8 @@
       "name": "OBTENER CLIENTES",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
-          "name": "Credencial a configurar"
+          "id": "5SKrpDyPytxvqtuW",
+          "name": "Google Sheets account 2"
         }
       }
     },
@@ -340,7 +340,7 @@
     },
     {
       "parameters": {
-        "chatId": "REEMPLAZAR_CON_CHAT_ID_DE_TELEGRAM",
+        "chatId": "1349329705",
         "text": "={{ $json.mensaje_whatsapp }}",
         "additionalFields": {}
       },
@@ -352,11 +352,11 @@
       ],
       "id": "60e68e69-88f0-4ec5-aedc-6b7a643bbb10",
       "name": "ENVIAR COBRANZA POR TELEGRAM",
-      "webhookId": "REEMPLAZAR_WEBHOOK_ID",
+      "webhookId": "7e4ce6ca-1bcc-40a1-83d5-ff08663565f5",
       "credentials": {
         "telegramApi": {
-          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
-          "name": "Credencial a configurar"
+          "id": "5B6e6khwxm7R7UF0",
+          "name": "Telegram account 2"
         }
       }
     },
@@ -365,17 +365,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
-          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
-          "cachedResultUrl": ""
+          "cachedResultName": "clientes buloneria prueba",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 934404803,
           "mode": "list",
           "cachedResultName": "Registro_Envios",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=934404803"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=934404803"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -487,8 +487,8 @@
       "name": "REGISTRAR ENVÍO DE COBRANZA",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
-          "name": "Credencial a configurar"
+          "id": "5SKrpDyPytxvqtuW",
+          "name": "Google Sheets account 2"
         }
       }
     },
@@ -527,17 +527,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
-          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
-          "cachedResultUrl": ""
+          "cachedResultName": "clientes buloneria prueba",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 335937079,
           "mode": "list",
           "cachedResultName": "Revision_Manual",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=335937079"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=335937079"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -631,8 +631,8 @@
       "name": "REGISTRAR REVISIÓN MANUAL",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
-          "name": "Credencial a configurar"
+          "id": "5SKrpDyPytxvqtuW",
+          "name": "Google Sheets account 2"
         }
       }
     },
@@ -821,12 +821,17 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "meta": {},
+  "versionId": "c06acb06-fa16-4c56-aa38-607f54c0cef9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fe50ae0f78635aead9f21da337f344638c361071f8ebd6c6b5ab820d7267690"
+  },
   "nodeGroups": [],
+  "id": "nUgVgLDDdyrbLKnh",
   "tags": []
 }
