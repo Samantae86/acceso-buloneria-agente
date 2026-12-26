@@ -52,7 +52,7 @@ Consulta los registros de Google Sheets, verifica las condiciones de envío, val
 
 Los envíos se registran en Google Sheets. Los registros con información incompleta se derivan a una hoja de revisión manual.
 
-[Ver capturas del Workflow 3](capturas/Workflow%203%20-%20Gesti%C3%B3n%20autom%C3%A1tica%20de%20cobranzas/)
+[[Ver capturas del Workflow 3](capturas/Workflow%203%20-%20Gesti%C3%B3n%20autom%C3%A1tica%20de%20cobranzas/)](https://github.com/Samantae86/acceso-buloneria-agente/tree/main/capturas/Worflow%203%20-%20Gesti%C3%B3n%20autom%C3%A1tica%20de%20cobranzas)
 
 ## 4. Tecnologías utilizadas
 
