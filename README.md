@@ -34,11 +34,15 @@ Utiliza Gemini para interpretar las consultas y generar respuestas. Integra memo
 
 También puede ejecutar la generación de estados de cuenta cuando el cliente lo solicita.
 
+[Ver capturas del Workflow 1](capturas/Workflow%201%20-%20Agente%20IA/)
+
 ### Workflow 2 — Generación de Estado de Cuenta PDF
 
 Consulta los movimientos de la cuenta corriente del cliente, procesa débitos y créditos, calcula el saldo y genera un documento PDF.
 
 El archivo se genera mediante HTML y Gotenberg, y se envía al cliente a través de Telegram.
+
+[Ver capturas del Workflow 2](capturas/Workflow%202%20%E2%80%94%20Generaci%C3%B3n%20de%20Estado%20de%20Cuenta%20PDF/)
 
 ### Workflow 3 — Gestión automática de cobranzas
 
@@ -47,6 +51,8 @@ Ejecuta campañas programadas de recordatorios de pago.
 Consulta los registros de Google Sheets, verifica las condiciones de envío, valida datos y contempla los días no laborables mediante una API de feriados.
 
 Los envíos se registran en Google Sheets. Los registros con información incompleta se derivan a una hoja de revisión manual.
+
+[Ver capturas del Workflow 3](capturas/Workflow%203%20-%20Gesti%C3%B3n%20autom%C3%A1tica%20de%20cobranzas/)
 
 ## 4. Tecnologías utilizadas
 
