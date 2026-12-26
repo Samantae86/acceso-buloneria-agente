@@ -139,7 +139,7 @@ Pasos generales:
 
 Los parámetros de conexión deben adaptarse al entorno donde se instale el proyecto.
 
-Consultar la documentación técnica incluida en el repositorio para obtener el procedimiento detallado.
+Consultar la documentación técnica: [Documentación técnica ACCESO BULONERÍA](documentacion/Documentacion_Tecnica_ACCESO_BULONERIA.pdf).
 
 ## 9. Alcance y mejoras futuras
 
@@ -163,6 +163,6 @@ ACCESO-BULONERIA/
 │   └── workflow-3/
 │
 ├── documentacion/
-│   └── documentacion-tecnica.pdf
+│   └── Documentacion_Tecnica_ACCESO_BULONERIA.pdf
 │
 └── README.md
