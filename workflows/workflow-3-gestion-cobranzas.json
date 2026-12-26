@@ -1,0 +1,832 @@
+{
+  "name": "GESTIÓN AUTOMÁTICA DE COBRANZAS",
+  "nodes": [
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "fecha"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        208
+      ],
+      "id": "cfab2942-47d4-4b02-b452-6a75f795c58b",
+      "name": "AGRUPAR FECHAS DE FERIADOS"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1dba044-c17c-4103-baa4-1d0a19db94f9",
+              "leftValue": "={{ $json.fecha }}",
+              "rightValue": "={{ $now.toISODate() }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "95313b52-3829-4c39-80c8-afb64c8ec2b9",
+              "leftValue": "={{ $now.weekday }}",
+              "rightValue": "7",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -448,
+        208
+      ],
+      "id": "2bdbe287-03fd-4b53-b366-9cc17528900c",
+      "name": "VERIFICAR DÍA NO LABORABLE",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "days"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        -128
+      ],
+      "id": "b9b66e35-ebff-4ac5-b808-40142f31e105",
+      "name": "ESPERAR 1 DÍA",
+      "webhookId": "REEMPLAZAR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "95788f93-021c-4334-a5d8-58c4244220f1",
+              "leftValue": "={{ $json.monto_deuda }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        432,
+        224
+      ],
+      "id": "772bae01-c642-4ba1-8798-1aba12300b5c",
+      "name": "FILTRAR CLIENTES CON DEUDA"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 9
+            },
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 20,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1040,
+        208
+      ],
+      "id": "1d2e3fd2-e9f4-47d7-b6ac-0620dc7b629d",
+      "name": "INICIO PROGRAMADO"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.argentinadatos.com/v1/feriados/{{$now.year}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -848,
+        208
+      ],
+      "id": "dd63b8c8-0702-4b0a-baf6-677a811e5bde",
+      "name": "CONSULTAR FERIADOS API"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/values:batchClear",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"ranges\": [\n    \"'Registro_Envios'!A2:H\",\n    \"'Revision_Manual'!A2:G\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -144,
+        224
+      ],
+      "id": "20821726-8f39-4f68-8b3e-de87b4968719",
+      "name": "LIMPIAR REGISTROS DE CAMPAÑA",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
+          "name": "Credencial a configurar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "mode": "list",
+          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "CLIENTES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        224
+      ],
+      "id": "20218d2b-f1aa-439a-87a5-6a30bc2a896f",
+      "name": "OBTENER CLIENTES",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
+          "name": "Credencial a configurar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7950f6d8-1fce-4b4b-b5cf-35f0125cb68c",
+              "leftValue": "={{ $json.telefono }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f5944a68-2cc8-4515-9d71-daebe7dda737",
+              "leftValue": "={{ $json.fecha_vencimiento }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "5a1e4427-16c1-4b95-a96e-5f66c899beee",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        224
+      ],
+      "id": "74bcb83b-0a58-4c3d-a6a4-7c132f29e15d",
+      "name": "VALIDAR DATOS DEL CLIENTE"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ef310f3-6caa-4ce0-997c-1d6f2ee808b0",
+              "name": "cliente",
+              "value": "={{ $json.cliente }}",
+              "type": "string"
+            },
+            {
+              "id": "efa41c29-8952-4c18-8b10-9e80602e85fe",
+              "name": "monto_deuda",
+              "value": "={{ $json.monto_deuda }}",
+              "type": "number"
+            },
+            {
+              "id": "cad5c883-59c3-4759-bd9f-3a159b95c557",
+              "name": "fecha_vencimiento",
+              "value": "={{ $json.fecha_vencimiento }}",
+              "type": "string"
+            },
+            {
+              "id": "f7628ac8-6bf9-4902-9f90-9af4b6aeb71e",
+              "name": "telefono",
+              "value": "={{ $json.telefono }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1376,
+        0
+      ],
+      "id": "6b0c2eb6-0bc4-4511-a79b-3108748d5c09",
+      "name": "PREPARAR DATOS PARA MENSAJE"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0973ff00-fb49-4d95-91a5-bbbb68f482b7",
+              "name": "mensaje_whatsapp",
+              "value": "=Hola {{ $json.cliente }}, ¿cómo estás?  Te contactamos de la bulonería para informarte que registramos un saldo pendiente de ${{ $json.monto_deuda }}, con vencimiento el {{ $json.fecha_vencimiento }}.  Si ya realizaste el pago, por favor desestimá este mensaje. Ante cualquier consulta, estamos a disposición.  ¡Muchas gracias!",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1616,
+        0
+      ],
+      "id": "18e7a8c4-fe7a-4e13-9f81-145e78f632f9",
+      "name": "GENERAR MENSAJE DE COBRANZA"
+    },
+    {
+      "parameters": {
+        "chatId": "REEMPLAZAR_CON_CHAT_ID_DE_TELEGRAM",
+        "text": "={{ $json.mensaje_whatsapp }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        0
+      ],
+      "id": "60e68e69-88f0-4ec5-aedc-6b7a643bbb10",
+      "name": "ENVIAR COBRANZA POR TELEGRAM",
+      "webhookId": "REEMPLAZAR_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
+          "name": "Credencial a configurar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "mode": "list",
+          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 934404803,
+          "mode": "list",
+          "cachedResultName": "Registro_Envios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=934404803"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_cliente": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.id_cliente }}",
+            "cliente": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.cliente }}",
+            "CUIT": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.CUIT }}",
+            "telefono": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.telefono }}",
+            "fecha_vencimiento": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.fecha_vencimiento }}",
+            "monto_deuda": "={{ $('GENERAR MENSAJE DE COBRANZA').item.json.monto_deuda }}",
+            "estado": "ENVIADO",
+            "mensaje": "={{ $json.result.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_cliente",
+              "displayName": "id_cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cliente",
+              "displayName": "cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "CUIT",
+              "displayName": "CUIT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "monto_deuda",
+              "displayName": "monto_deuda",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha_vencimiento",
+              "displayName": "fecha_vencimiento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mensaje",
+              "displayName": "mensaje",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2128,
+        0
+      ],
+      "id": "dd816e0c-f691-422b-b01b-585f7b754f85",
+      "name": "REGISTRAR ENVÍO DE COBRANZA",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
+          "name": "Credencial a configurar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "349320a4-689b-48fc-8656-4b1379fd0331",
+              "name": "estado",
+              "value": "REVISIÓN_MANUAL",
+              "type": "string"
+            },
+            {
+              "id": "ab190ba0-9587-403a-8b7f-992358a81675",
+              "name": "motivo_error",
+              "value": "DATOS_INCOMPLETOS",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        448
+      ],
+      "id": "10e60a20-8d86-4c97-8374-2ce5c5860719",
+      "name": "PREPARAR DATOS PARA REVISIÓN"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS",
+          "mode": "list",
+          "cachedResultName": "HOJA_DE_CALCULO_DE_EJEMPLO",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 335937079,
+          "mode": "list",
+          "cachedResultName": "Revision_Manual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DE_GOOGLE_SHEETS/edit#gid=335937079"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_cliente": "={{ $json.id_cliente }}",
+            "cliente": "={{ $json.cliente }}",
+            "telefono": "={{ $json.telefono }}",
+            "monto_deuda": "={{ $json.monto_deuda }}",
+            "fecha_vencimiento": "={{ $json.fecha_vencimiento }}",
+            "estado": "={{ $json.estado }}",
+            "motivo_error": "={{ $json.motivo_error }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_cliente",
+              "displayName": "id_cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cliente",
+              "displayName": "cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_deuda",
+              "displayName": "monto_deuda",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_vencimiento",
+              "displayName": "fecha_vencimiento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "motivo_error",
+              "displayName": "motivo_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        448
+      ],
+      "id": "c250eda5-ebfe-41ac-936a-f2f086d5820e",
+      "name": "REGISTRAR REVISIÓN MANUAL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RECONFIGURAR_CREDENCIAL_EN_N8N",
+          "name": "Credencial a configurar"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        0
+      ],
+      "id": "8b053aaf-fd71-4725-8a0b-300704d88677",
+      "name": "LÍMITE DE ENVÍOS — MODO PRUEBA"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AGRUPAR FECHAS DE FERIADOS": {
+      "main": [
+        [
+          {
+            "node": "VERIFICAR DÍA NO LABORABLE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VERIFICAR DÍA NO LABORABLE": {
+      "main": [
+        [
+          {
+            "node": "ESPERAR 1 DÍA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "LIMPIAR REGISTROS DE CAMPAÑA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ESPERAR 1 DÍA": {
+      "main": [
+        [
+          {
+            "node": "CONSULTAR FERIADOS API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FILTRAR CLIENTES CON DEUDA": {
+      "main": [
+        [
+          {
+            "node": "VALIDAR DATOS DEL CLIENTE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INICIO PROGRAMADO": {
+      "main": [
+        [
+          {
+            "node": "CONSULTAR FERIADOS API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONSULTAR FERIADOS API": {
+      "main": [
+        [
+          {
+            "node": "AGRUPAR FECHAS DE FERIADOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LIMPIAR REGISTROS DE CAMPAÑA": {
+      "main": [
+        [
+          {
+            "node": "OBTENER CLIENTES",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OBTENER CLIENTES": {
+      "main": [
+        [
+          {
+            "node": "FILTRAR CLIENTES CON DEUDA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VALIDAR DATOS DEL CLIENTE": {
+      "main": [
+        [
+          {
+            "node": "LÍMITE DE ENVÍOS — MODO PRUEBA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PREPARAR DATOS PARA REVISIÓN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PREPARAR DATOS PARA MENSAJE": {
+      "main": [
+        [
+          {
+            "node": "GENERAR MENSAJE DE COBRANZA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GENERAR MENSAJE DE COBRANZA": {
+      "main": [
+        [
+          {
+            "node": "ENVIAR COBRANZA POR TELEGRAM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ENVIAR COBRANZA POR TELEGRAM": {
+      "main": [
+        [
+          {
+            "node": "REGISTRAR ENVÍO DE COBRANZA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PREPARAR DATOS PARA REVISIÓN": {
+      "main": [
+        [
+          {
+            "node": "REGISTRAR REVISIÓN MANUAL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LÍMITE DE ENVÍOS — MODO PRUEBA": {
+      "main": [
+        [
+          {
+            "node": "PREPARAR DATOS PARA MENSAJE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "nodeGroups": [],
+  "tags": []
+}
