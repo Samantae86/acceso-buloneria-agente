@@ -36,7 +36,7 @@
       "name": "MODELO — GEMINI",
       "credentials": {
         "googlePalmApi": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "79Op6LR2D0WsYhZm",
           "name": "Google Gemini(PaLM) Api account 2"
         }
       }
@@ -62,17 +62,17 @@
         "toolDescription": "Consulta los movimientos de la cuenta corriente de un cliente en Google Sheets, dentro de la hoja DETALLE CUENTA CORRIENTE.\n\nUtilizá esta herramienta cuando el cliente solicite el detalle de su cuenta, sus facturas, recibos, pagos, débitos, créditos o movimientos históricos.\n\nIdentificá al cliente mediante su CUIT. Devolvé los registros correspondientes a ese cliente, incluyendo fecha, tipo de movimiento, comprobante, detalle e importe.\n\nNo inventes movimientos ni importes. Si la consulta no devuelve registros, informá que no se encontraron movimientos para ese CUIT.",
         "documentId": {
           "__rl": true,
-          "value": "ID_DE_GOOGLE_SHEETS_A_CONFIGURAR",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
           "cachedResultName": "clientes buloneria prueba",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 735814720,
           "mode": "list",
           "cachedResultName": "DETALLE CUENTA CORRIENTE",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit#gid=735814720"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=735814720"
         },
         "filtersUI": {
           "values": [
@@ -94,7 +94,7 @@
       "name": "CONSULTAR CLIENTES",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "5SKrpDyPytxvqtuW",
           "name": "Google Sheets account 2"
         }
       }
@@ -113,7 +113,7 @@
       "name": "GENERAR EMBEDDINGS — NOMic",
       "credentials": {
         "ollamaApi": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "L3uFs1h3BRfCga7h",
           "name": "Ollama account"
         }
       }
@@ -204,7 +204,7 @@
       "webhookId": "d82fe6b5-8b9d-4259-8363-e79c64f4edf5",
       "credentials": {
         "telegramApi": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "5B6e6khwxm7R7UF0",
           "name": "Telegram account 2"
         }
       }
@@ -229,7 +229,7 @@
       "webhookId": "cbb4fbb8-539b-4e36-a12b-29fe018151a8",
       "credentials": {
         "telegramApi": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "5B6e6khwxm7R7UF0",
           "name": "Telegram account 2"
         }
       }
@@ -238,17 +238,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "ID_DE_GOOGLE_SHEETS_A_CONFIGURAR",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
           "cachedResultName": "clientes buloneria prueba",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "CLIENTES",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=0"
         },
         "filtersUI": {
           "values": [
@@ -270,7 +270,7 @@
       "name": "IDENTIFICAR CLIENTE POR TELEGRAM",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "5SKrpDyPytxvqtuW",
           "name": "Google Sheets account 2"
         }
       }
@@ -320,17 +320,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "ID_DE_GOOGLE_SHEETS_A_CONFIGURAR",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
           "cachedResultName": "clientes buloneria prueba",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 735814720,
           "mode": "list",
           "cachedResultName": "DETALLE CUENTA CORRIENTE",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DE_GOOGLE_SHEETS_A_CONFIGURAR/edit#gid=735814720"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=735814720"
         },
         "filtersUI": {
           "values": [
@@ -352,7 +352,7 @@
       "name": "CONSULTAR MOVIMIENTOS PARA PDF1",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "CREDENCIAL_A_CONFIGURAR",
+          "id": "5SKrpDyPytxvqtuW",
           "name": "Google Sheets account 2"
         }
       }
@@ -362,9 +362,9 @@
         "description": "Genera y envía al cliente su estado de cuenta corriente formal en PDF. Utiliza los datos del cliente identificado en la conversación.",
         "workflowId": {
           "__rl": true,
-          "value": "ID_WORKFLOW_PDF_A_CONFIGURAR",
+          "value": "Q182EmfJUyr1Owr9",
           "mode": "list",
-          "cachedResultUrl": "/workflow/ID_WORKFLOW_PDF_A_CONFIGURAR",
+          "cachedResultUrl": "/workflow/Q182EmfJUyr1Owr9",
           "cachedResultName": "P4 — GENERACIÓN ESTADO DE CUENTA PDF"
         },
         "workflowInputs": {
@@ -577,7 +577,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "meta": {},
+  "versionId": "de7e6eed-8df5-491a-b061-854da3c3cf8f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fe50ae0f78635aead9f21da337f344638c361071f8ebd6c6b5ab820d7267690"
+  },
   "nodeGroups": [],
+  "id": "aLihMYMstuMC7XFb",
   "tags": []
 }
