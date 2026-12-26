@@ -23,24 +23,24 @@
         -432,
         320
       ],
-      "id": "PUBLIC-RECIBIR-SOLICITUD-PDF",
+      "id": "c2dfdf18-b3df-48d3-8c77-8a0bfe46a392",
       "name": "RECIBIR SOLICITUD PDF"
     },
     {
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID",
+          "value": "1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs",
           "mode": "list",
           "cachedResultName": "clientes buloneria prueba",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": "RECONFIGURE_SHEET_ID",
+          "value": 735814720,
           "mode": "list",
           "cachedResultName": "DETALLE CUENTA CORRIENTE",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID/edit#gid=RECONFIGURE_SHEET_ID"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hKwJXUCh6KvVT5XGqnxw4oa_LumoGzDaHQkp4I9myUs/edit#gid=735814720"
         },
         "filtersUI": {
           "values": [
@@ -58,11 +58,11 @@
         -208,
         320
       ],
-      "id": "PUBLIC-CONSULTAR-MOVIMIENTOS",
+      "id": "ade1849c-f985-4874-91e6-8ecf7a5f74da",
       "name": "CONSULTAR MOVIMIENTOS",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RECONFIGURE_CREDENTIAL_ID",
+          "id": "5SKrpDyPytxvqtuW",
           "name": "Google Sheets account 2"
         }
       }
@@ -77,7 +77,7 @@
         16,
         320
       ],
-      "id": "PUBLIC-PREPARAR-ESTADO-DE-CUENTA",
+      "id": "09c308f3-8022-49a1-a8bd-0ff6ed6de2c0",
       "name": "PREPARAR ESTADO DE CUENTA"
     },
     {
@@ -100,7 +100,7 @@
         1376,
         320
       ],
-      "id": "PUBLIC-RESPUESTA-GENERACI-N-PDF",
+      "id": "5cfb2d8c-233a-4e41-8792-3cb9aded5ac2",
       "name": "RESPUESTA GENERACIÓN PDF"
     },
     {
@@ -124,7 +124,7 @@
         288,
         320
       ],
-      "id": "PUBLIC-GENERAR-HTML",
+      "id": "aca7711a-da35-43ed-929c-2aaf00f4ae52",
       "name": "GENERAR HTML"
     },
     {
@@ -141,13 +141,13 @@
         512,
         320
       ],
-      "id": "PUBLIC-CREAR-ARCHIVO-HTML",
+      "id": "29695f0a-7c26-4e23-8029-34fd0055825c",
       "name": "CREAR ARCHIVO HTML"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://GOTENBERG_HOST:3000/forms/chromium/convert/html",
+        "url": "http://172.17.0.2:3000/forms/chromium/convert/html",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -173,7 +173,7 @@
         736,
         320
       ],
-      "id": "PUBLIC-CONVERTIR-HTML-A-PDF",
+      "id": "2019530d-478d-48ec-97f1-331d8cc6dad0",
       "name": "CONVERTIR HTML A PDF"
     },
     {
@@ -191,12 +191,12 @@
         1168,
         320
       ],
-      "id": "PUBLIC-ENVIAR-ESTADO-DE-CUENTA-POR-TELEGRAM",
+      "id": "1a544a1f-e50c-462c-80e0-b0642c2a8508",
       "name": "ENVIAR ESTADO DE CUENTA POR TELEGRAM",
-      "webhookId": "RECONFIGURE_WEBHOOK_ID",
+      "webhookId": "ac3254aa-f883-496c-9ed8-49b7db9827eb",
       "credentials": {
         "telegramApi": {
-          "id": "RECONFIGURE_CREDENTIAL_ID",
+          "id": "5B6e6khwxm7R7UF0",
           "name": "Telegram account 2"
         }
       }
@@ -211,7 +211,7 @@
         960,
         320
       ],
-      "id": "PUBLIC-RENOMBRAR-PDF",
+      "id": "67564da9-c7b2-4546-8861-c5cff3bef567",
       "name": "RENOMBRAR PDF"
     }
   ],
@@ -306,16 +306,17 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "PUBLIC_VERSION_ID",
+  "versionId": "1aa51909-ef83-4ddf-8654-5b1ba4add0d8",
   "meta": {
-    "templateCredsSetupCompleted": false
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3fe50ae0f78635aead9f21da337f344638c361071f8ebd6c6b5ab820d7267690"
   },
   "nodeGroups": [],
-  "id": "PUBLIC_WORKFLOW_ID",
+  "id": "Q182EmfJUyr1Owr9",
   "tags": []
 }
