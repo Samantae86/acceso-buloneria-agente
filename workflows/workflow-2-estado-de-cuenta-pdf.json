@@ -1,0 +1,321 @@
+{
+  "name": "GENERACIÓN DE ESTADO DE CUENTA PDF",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "cliente"
+            },
+            {
+              "name": "CUIT"
+            },
+            {
+              "name": "telegram_chat_id"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -432,
+        320
+      ],
+      "id": "PUBLIC-RECIBIR-SOLICITUD-PDF",
+      "name": "RECIBIR SOLICITUD PDF"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID",
+          "mode": "list",
+          "cachedResultName": "clientes buloneria prueba",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "RECONFIGURE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "DETALLE CUENTA CORRIENTE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/RECONFIGURE_GOOGLE_SHEETS_DOCUMENT_ID/edit#gid=RECONFIGURE_SHEET_ID"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "CUIT",
+              "lookupValue": "={{ $json.CUIT }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -208,
+        320
+      ],
+      "id": "PUBLIC-CONSULTAR-MOVIMIENTOS",
+      "name": "CONSULTAR MOVIMIENTOS",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RECONFIGURE_CREDENTIAL_ID",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst movimientos = $input.all().map(item => item.json);\n\nconst cliente = $('RECIBIR SOLICITUD PDF').first().json;\n\nconst parseImporte = (valor) => {\n  if (typeof valor === 'number') return valor;\n  if (!valor) return 0;\n\n  return Number(\n    String(valor)\n      .replace(/\\$/g, '')\n      .replace(/\\./g, '')\n      .replace(',', '.')\n      .trim()\n  ) || 0;\n};\n\nconst parseFecha = (valor) => {\n  const [dia, mes, anio] = String(valor).split('/');\n  return new Date(Number(anio), Number(mes) - 1, Number(dia));\n};\n\nconst formatoMoneda = (valor) =>\n  valor.toLocaleString('es-AR', {\n    style: 'currency',\n    currency: 'ARS',\n    minimumFractionDigits: 2\n  });\n\nconst escaparHTML = (valor) =>\n  String(valor ?? '').replace(/[&<>\"']/g, caracter => ({\n    '&': '&amp;',\n    '<': '&lt;',\n    '>': '&gt;',\n    '\"': '&quot;',\n    \"'\": '&#39;'\n  })[caracter]);\n\nmovimientos.sort((a, b) =>\n  parseFecha(a.Fecha).getTime() - parseFecha(b.Fecha).getTime()\n);\n\nconst debitos = movimientos.reduce(\n  (total, m) =>\n    total + (String(m.Movimiento).trim().toLowerCase() === 'débito'\n      ? parseImporte(m.Importe) : 0),\n  0\n);\n\nconst creditos = movimientos.reduce(\n  (total, m) =>\n    total + (String(m.Movimiento).trim().toLowerCase() === 'crédito'\n      ? parseImporte(m.Importe) : 0),\n  0\n);\n\nconst filas_html = movimientos.map(m => {\n  const esDebito = String(m.Movimiento).trim().toLowerCase() === 'débito';\n  const importe = parseImporte(m.Importe);\n\n  return `\n    <tr>\n      <td>${escaparHTML(m.Fecha)}</td>\n      <td>${escaparHTML(m.Comprobante)}</td>\n      <td>${escaparHTML(m.Detalle)}</td>\n      <td class=\"money\">${esDebito ? formatoMoneda(importe) : '—'}</td>\n      <td class=\"money\">${!esDebito ? formatoMoneda(importe) : '—'}</td>\n    </tr>`;\n}).join('');\n\nconst saldo = debitos - creditos;\n\nreturn [{\n  json: {\n    cliente: cliente.cliente,\n    CUIT: cliente.CUIT,\n    fecha_emision: new Date().toLocaleDateString('es-AR'),\n    movimientos,\n    total_debitos: debitos,\n    total_creditos: creditos,\n    saldo,\n    filas_html,\n    saldo_formateado: formatoMoneda(saldo)\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        320
+      ],
+      "id": "PUBLIC-PREPARAR-ESTADO-DE-CUENTA",
+      "name": "PREPARAR ESTADO DE CUENTA"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "22507e97-c3c1-4a1f-a1f1-fbbccbc4bdce",
+              "name": "resultado",
+              "value": "PDF generado y enviado correctamente al cliente",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1376,
+        320
+      ],
+      "id": "PUBLIC-RESPUESTA-GENERACI-N-PDF",
+      "name": "RESPUESTA GENERACIÓN PDF"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a610764d-d9ec-4960-9e26-84fa70c67028",
+              "name": "html",
+              "value": "=\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<style>\n@page {\n  size: A4;\n  margin: 22mm;\n}\n\nbody {\n  font-family: Arial, sans-serif;\n  color: #263445;\n  font-size: 11px;\n}\n\n.header {\n  text-align: center;\n  border-bottom: 3px solid #24466C;\n  padding-bottom: 18px;\n}\n\n.brand {\n  font-size: 25px;\n  font-weight: bold;\n  letter-spacing: 1.5px;\n  color: #24466C;\n}\n\n.subtitle {\n  font-size: 13px;\n  margin-top: 8px;\n}\n\n.info {\n  margin: 25px 0;\n  line-height: 1.8;\n}\n\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  margin-top: 15px;\n}\n\nth {\n  background: #24466C;\n  color: white;\n  padding: 10px 6px;\n  text-align: left;\n}\n\ntd {\n  padding: 9px 6px;\n  border-bottom: 1px solid #dce2e8;\n}\n\n.money {\n  text-align: right;\n  white-space: nowrap;\n}\n\n.balance {\n  margin-top: 25px;\n  padding: 17px;\n  background: #eef2f6;\n  text-align: right;\n  font-size: 17px;\n  font-weight: bold;\n  color: #24466C;\n}\n\n.footer {\n  margin-top: 35px;\n  border-top: 1px solid #ddd;\n  padding-top: 10px;\n  color: #777;\n  font-size: 9px;\n}\n</style>\n</head>\n\n<body>\n\n<div class=\"header\">\n  <div class=\"brand\">ACCESO BULONERÍA</div>\n  <div class=\"subtitle\">ESTADO DE CUENTA CORRIENTE</div>\n</div>\n\n<div class=\"info\">\n  <strong>Cliente:</strong> {{ $json.cliente }}<br>\n  <strong>CUIT:</strong> {{ $json.CUIT }}<br>\n  <strong>Fecha de emisión:</strong> {{ $json.fecha_emision }}\n</div>\n\n<table>\n<thead>\n<tr>\n  <th>Fecha</th>\n  <th>Comprobante</th>\n  <th>Concepto</th>\n  <th class=\"money\">Débito</th>\n  <th class=\"money\">Crédito</th>\n</tr>\n</thead>\n\n<tbody>\n{{ $json.filas_html }}\n</tbody>\n</table>\n\n<div class=\"balance\">\n  SALDO PENDIENTE: {{ $json.saldo_formateado }}\n</div>\n\n<div class=\"footer\">\n  Documento informativo generado a partir de los registros de cuenta corriente.\n  Los movimientos y saldos reflejan la información registrada a la fecha de emisión.\n</div>\n\n</body>\n</html>\n",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        288,
+        320
+      ],
+      "id": "PUBLIC-GENERAR-HTML",
+      "name": "GENERAR HTML"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "html",
+        "options": {
+          "fileName": "index.html"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        320
+      ],
+      "id": "PUBLIC-CREAR-ARCHIVO-HTML",
+      "name": "CREAR ARCHIVO HTML"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://GOTENBERG_HOST:3000/forms/chromium/convert/html",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "files",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        736,
+        320
+      ],
+      "id": "PUBLIC-CONVERTIR-HTML-A-PDF",
+      "name": "CONVERTIR HTML A PDF"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('RECIBIR SOLICITUD PDF').first().json.telegram_chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Te compartimos tu estado de cuenta corriente de ACCESO BULONERÍA."
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        320
+      ],
+      "id": "PUBLIC-ENVIAR-ESTADO-DE-CUENTA-POR-TELEGRAM",
+      "name": "ENVIAR ESTADO DE CUENTA POR TELEGRAM",
+      "webhookId": "RECONFIGURE_WEBHOOK_ID",
+      "credentials": {
+        "telegramApi": {
+          "id": "RECONFIGURE_CREDENTIAL_ID",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst clienteOriginal = String(\n  $('RECIBIR SOLICITUD PDF').first().json.cliente || 'Cliente'\n);\n\nconst cliente = clienteOriginal\n  .normalize('NFD')\n  .replace(/[\\u0300-\\u036f]/g, '')\n  .replace(/[^a-zA-Z0-9]+/g, '_')\n  .replace(/^_|_$/g, '');\n\nconst partesFecha = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'America/Argentina/Buenos_Aires',\n  day: '2-digit',\n  month: '2-digit',\n  year: 'numeric'\n}).formatToParts(new Date());\n\nconst obtener = tipo =>\n  partesFecha.find(p => p.type === tipo).value;\n\nconst fecha = `${obtener('day')}-${obtener('month')}-${obtener('year')}`;\n\nconst nombreArchivo = `Estado_de_Cuenta_${cliente}_${fecha}.pdf`;\n\nfor (const item of items) {\n  if (!item.binary?.data) {\n    throw new Error('No se encontró el archivo PDF en el campo data.');\n  }\n\n  item.binary.data.fileName = nombreArchivo;\n  item.binary.data.fileExtension = 'pdf';\n  item.binary.data.mimeType = 'application/pdf';\n}\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        320
+      ],
+      "id": "PUBLIC-RENOMBRAR-PDF",
+      "name": "RENOMBRAR PDF"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "RECIBIR SOLICITUD PDF": {
+      "main": [
+        [
+          {
+            "node": "CONSULTAR MOVIMIENTOS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONSULTAR MOVIMIENTOS": {
+      "main": [
+        [
+          {
+            "node": "PREPARAR ESTADO DE CUENTA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PREPARAR ESTADO DE CUENTA": {
+      "main": [
+        [
+          {
+            "node": "GENERAR HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GENERAR HTML": {
+      "main": [
+        [
+          {
+            "node": "CREAR ARCHIVO HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CREAR ARCHIVO HTML": {
+      "main": [
+        [
+          {
+            "node": "CONVERTIR HTML A PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONVERTIR HTML A PDF": {
+      "main": [
+        [
+          {
+            "node": "RENOMBRAR PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ENVIAR ESTADO DE CUENTA POR TELEGRAM": {
+      "main": [
+        [
+          {
+            "node": "RESPUESTA GENERACIÓN PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RENOMBRAR PDF": {
+      "main": [
+        [
+          {
+            "node": "ENVIAR ESTADO DE CUENTA POR TELEGRAM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "PUBLIC_VERSION_ID",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "id": "PUBLIC_WORKFLOW_ID",
+  "tags": []
+}
